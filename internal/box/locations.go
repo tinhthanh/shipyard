@@ -156,6 +156,9 @@ func (l *Locations) Add(ctx context.Context, name, path string) (Location, error
 		return Location{}, fmt.Errorf("%s is not a directory on this box", abs)
 	}
 	err = l.update(func(all []savedLocation) ([]savedLocation, error) {
+		if err := errPathTaken(all, name, abs); err != nil {
+			return nil, err
+		}
 		out := all[:0]
 		for _, s := range all {
 			if s.Name == name {

@@ -416,6 +416,8 @@ export function worktreeActions(box: string, loc: Location, wt: Worktree): Actio
     danger.push(item("Archive…", <ArchiveIcon />, () => archiveWorktree(box, loc, wt)));
     danger.push(item("Remove worktree", <Trash2Icon />, () => removeWorktree(box, loc, wt), { destructive: true }));
   }
+  // A main checkout's way out is its project (the folder stays on disk).
+  if (wt.main) danger.push(...projectActions(box, loc).filter((a) => a.type === "item" && a.destructive));
   if (danger.length) items.push(sep, ...danger);
   return items;
 }
@@ -799,7 +801,7 @@ export function projectGroupActions(p: Project): Action[] {
   const removeFrom = (m: Member) => projectActions(m.box.name, m.loc).find((a) => a.type === "item" && a.destructive);
   const removals = (multi ? p.members : def ? [def] : []).flatMap((m) => {
     const a = removeFrom(m);
-    return a && a.type === "item" ? [multi ? { ...a, label: `Remove from ${m.box.name}…` } : a] : [];
+    return a && a.type === "item" ? [multi ? { ...a, label: p.members.filter((o) => o.box.name === m.box.name).length > 1 ? `Remove ${m.loc.name} from ${m.box.name}…` : `Remove from ${m.box.name}…` } : a] : [];
   });
   if (removals.length) items.push(sep, ...removals);
   return items;
