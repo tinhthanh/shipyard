@@ -63,7 +63,10 @@ the fork adds files of its own, and upstream's files only call into them.
   conversation to the other account's folder and starts it again there
   with `--resume`) and `app/src/components/conversation/account-switch.tsx`
   (the account chip, the dialog, the limit notice's step), with
-  `app/src/lib/mock-session-account.ts`; seams in `sessions.go`,
+  `app/src/lib/mock-session-account.ts`; `internal/box/conversationaccount.go`
+  keeps a conversation's account in its folder (`account.json`) and starts
+  it again, after a reboot say, on the account its transcript is in (seams
+  in `conversations.go`, `api.go`, `runhost.go`, `pastsessions.go`); seams in `sessions.go`,
   `tasks.go` (enrich), `api.go`, `upgrade.go`, `api.ts`, the SDK's
   `types.ts`, `chat-controls.tsx`, `conversation-pane.tsx`,
   `notice-card.tsx`, `rail.tsx`, `App.tsx`, `mock.ts` and the floating

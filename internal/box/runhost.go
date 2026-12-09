@@ -475,6 +475,7 @@ func (h *runHost) startStructuredAgent(ctx context.Context, x *runs.StepCtx, st 
 	}
 	b.Events.Publish(events.Event{Type: "session.started", Box: b.Name, Origin: origOf(x), Data: map[string]any{"name": sess.Name, "location": st.where, "path": st.dir, "command": l.command, "agent": agentFor(sess), "driver": sess.Driver, "run": x.Run.ID}})
 	noteStarted(l, st.where, st.dir, sess.Name, st.prompt)
+	b.recordConversationAccount(ctx, sess, l.labels[labelConv])
 	sess = b.enrich(ctx, []Session{sess})[0]
 	awaitHost(sess.sock, 30*time.Second)
 	b.follow(sess)

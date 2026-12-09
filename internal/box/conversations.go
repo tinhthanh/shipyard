@@ -226,6 +226,8 @@ func (b *Box) resumeInPlace(r *http.Request, sess Session, sid string) error {
 	if err != nil {
 		return err
 	}
+	acct := claudeAccountFor(sess.conv, sess.Dir, sid) // the account its transcript is in (conversationaccount.go)
+	l.command, l.env = acct.apply(l.command, l.env)
 	l.labels[labelHandoff] = ""
 	b.forgetConversation(sess.Name)
 	from := logEnd(sess.conv)
@@ -237,8 +239,9 @@ func (b *Box) resumeInPlace(r *http.Request, sess Session, sid string) error {
 	// said so rather than left to look resumable.
 	if f := awaitStart(sess.conv, sess.sock, from, 15*time.Second); f != nil {
 		noteFailed(sess.conv, f)
-		return launchFailed(l.agent, f)
+		return acct.explain(launchFailed(l.agent, f))
 	}
+	b.keepAccount(ctx, sess, sess.conv, acct)
 	if live, err := b.Sessions.Get(ctx, sess.Name); err == nil {
 		b.startStructured(origin(r), gateOrigin(r), live, "")
 	}
@@ -361,6 +364,8 @@ func (b *Box) carryOnConversation(r *http.Request, dir string) (Session, error) 
 	if err != nil {
 		return Session{}, err
 	}
+	acct := claudeAccountFor(dir, conv.Dir, sid) // the account its transcript is in (conversationaccount.go)
+	l.command, l.env = acct.apply(l.command, l.env)
 	name := defaultSessionName(firstNonEmpty(conv.Location, filepath.Base(conv.Dir)), firstNonEmpty(conv.Agent, "claude"))
 	from := logEnd(dir)
 	sess, err := b.startStructuredSession(r, name, conv.Location, conv.Dir, firstNonEmpty(conv.Agent, "claude"), l, "")
@@ -374,8 +379,9 @@ func (b *Box) carryOnConversation(r *http.Request, dir string) (Session, error) 
 		if b.Sessions.Kill(r.Context(), sess.Name) == nil {
 			b.publish(r, "session.stopped", map[string]any{"name": sess.Name})
 		}
-		return Session{}, launchFailed(l.agent, f)
+		return Session{}, acct.explain(launchFailed(l.agent, f))
 	}
+	b.keepAccount(r.Context(), sess, dir, acct)
 	if conv.Title != "" {
 		b.nameAfter(r.Context(), sess.Name, conv.Title)
 		sess.Title = conv.Title

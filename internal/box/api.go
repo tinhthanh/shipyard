@@ -921,6 +921,7 @@ func (b *Box) startStructuredSession(r *http.Request, name, location, dir, prese
 	data["agent"], data["driver"] = agentFor(sess), sess.Driver
 	b.publish(r, "session.started", data)
 	noteStarted(l, location, dir, sess.Name, prompt)
+	b.recordConversationAccount(r.Context(), sess, l.labels[labelConv])
 	b.setUpOnFirstOpen(origin(r), dir)
 	sess = b.enrich(r.Context(), []Session{sess})[0]
 	b.startStructured(origin(r), gateOrigin(r), sess, prompt)

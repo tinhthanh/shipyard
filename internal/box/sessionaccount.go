@@ -124,6 +124,7 @@ func (b *Box) switchAccount(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	if structured {
+		keepAccountFile(sess.conv, convAccount{dir: target, isDefault: isDefault, found: true})
 		err = b.resumeOnAccount(r, sess, sid, target, isDefault)
 	} else {
 		err = b.restartTerminalOnAccount(r, sess, sid, target, isDefault)
