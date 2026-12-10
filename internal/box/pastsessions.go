@@ -368,6 +368,7 @@ func (b *Box) carryOn(r *http.Request, sess Session, sid string) error {
 		return fail(err)
 	}
 	noteResumed(dir, sess.Name)
+	b.recordConversationAccount(ctx, sess, dir)
 	if f := awaitStart(dir, sock, from, 15*time.Second); f != nil {
 		noteFailed(dir, f)
 		return launchFailed(l.agent, f)

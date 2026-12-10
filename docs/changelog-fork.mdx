@@ -21,6 +21,14 @@ than in the changelog, which stays as upstream writes it.
   project's menu names which copy each **Remove** takes when two are on one
   box.
 
+- **Chats come back on their own account after a restart.** When the
+  computer shut down (a flat battery, say), a chat that ran on another
+  Claude account opened on the account for new sessions and failed with "No
+  conversation found". Each chat now keeps its account, and opening it again
+  finds the account its conversation is in. Chats that already failed this
+  way open again too. One whose conversation is in none of your accounts
+  says so.
+
 - **The Mac app installs with Homebrew.** `brew install --cask
   tinhthanh/tap/vetgo-app` puts Vetgo (Apple silicon and Intel) in
   Applications, and `brew upgrade --cask vetgo-app` updates it; each release
