@@ -520,6 +520,7 @@ func parseWorktrees(out []byte, repo string) []Worktree {
 			}
 		}
 	}
+	all = submoduleMain(all, repo)
 	// Worktrees git has lost track of (prunable, e.g. under a cleared /tmp)
 	// are not places anyone can work.
 	live := all[:0]
