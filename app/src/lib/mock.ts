@@ -803,7 +803,7 @@ function boxCall(box: string, method: string, path: string, body?: unknown): Pro
         screen: { ready: true, started: true, waiting: true, finished: true, final_message: false, via: "screen" },
       },
       agents: [
-        { id: "claude", name: "Claude Code", command: "claude", model_flag: "--model", effort_flag: "--effort", models: ["opus", "sonnet", "haiku"], efforts: ["low", "medium", "high", "xhigh", "max"] },
+        { id: "claude", name: "Claude Code", command: "claude", model_flag: "--model", effort_flag: "--effort", models: ["fable", "opus", "sonnet", "haiku"], efforts: ["low", "medium", "high", "xhigh", "max"] },
         { id: "codex", name: "Codex", command: "codex", model_flag: "--model", effort_flag: "-c model_reasoning_effort=", models: ["gpt-5-codex", "gpt-5"], efforts: ["minimal", "low", "medium", "high"] },
         { id: "gemini", name: "Gemini CLI", command: "gemini", prompt_flag: "-i" },
         { id: "shell", name: "Shell", command: "" },
