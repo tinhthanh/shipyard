@@ -288,7 +288,7 @@ func installCodexMCP(f files, rel, bin string) (bool, error) {
 		return false, err
 	}
 	if strings.Contains(string(before), "[mcp_servers.berth]") {
-		return false, nil
+		return repointCodexMCP(f, rel, before, bin) // codexmcp.go
 	}
 	after := string(before)
 	if after != "" && !strings.HasSuffix(after, "\n") {
