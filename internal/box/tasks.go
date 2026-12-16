@@ -42,13 +42,13 @@ type AgentPreset struct {
 
 // builtinAgents are the agent CLIs berth knows how to start, by binary.
 // The model and effort flags are each CLI's own, from its --help: Claude
-// Code's --model takes aliases (opus, sonnet, haiku) and --effort low to max;
+// Code's --model takes aliases (fable, opus, sonnet, haiku) and --effort low to max;
 // Codex takes -m/--model and its reasoning effort as the config key
 // model_reasoning_effort; OpenCode and Cursor Agent take --model; oh-my-pi
 // takes --model and --thinking.
 var builtinAgents = []AgentPreset{
 	{ID: "claude", Name: "Claude Code", Command: "claude", ModelFlag: "--model", EffortFlag: "--effort",
-		Models: []string{"opus", "sonnet", "haiku"}, Efforts: []string{"low", "medium", "high", "xhigh", "max"}},
+		Models: []string{"fable", "opus", "sonnet", "haiku"}, Efforts: []string{"low", "medium", "high", "xhigh", "max"}},
 	{ID: "codex", Name: "Codex", Command: "codex", ModelFlag: "--model", EffortFlag: "-c model_reasoning_effort=",
 		Efforts: []string{"minimal", "low", "medium", "high"}},
 	{ID: "opencode", Name: "OpenCode", Command: "opencode", PromptFlag: "--prompt", ModelFlag: "--model", ACP: "acp"},

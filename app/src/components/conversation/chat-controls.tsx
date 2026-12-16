@@ -350,7 +350,7 @@ function ModelChip({ box, session, agent, sig, screenEffort, busy, items }: { bo
   const model = said.model ?? sig?.model;
   const effort = said.effort ?? sig?.effort ?? screenEffort;
   if (!model) return null;
-  const models = preset?.models ?? (agent === "claude" ? ["opus", "sonnet", "haiku"] : []);
+  const models = preset?.models ?? (agent === "claude" ? ["fable", "opus", "sonnet", "haiku"] : []);
   const efforts = preset?.efforts ?? [];
   const current = models.find((m) => model.toLowerCase().includes(m));
   const send = async (text: string, next?: { to: string; kind: "model" | "effort" }) => {
