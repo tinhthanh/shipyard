@@ -948,6 +948,7 @@ func (d *claudeDriver) Interrupt(ctx context.Context, sess Session) (bool, error
 		busy, changed := c.busy, c.changed
 		c.mu.Unlock()
 		if !busy {
+			c.afterInterrupt() // ledgerresync.go
 			return true, nil
 		}
 		select {
