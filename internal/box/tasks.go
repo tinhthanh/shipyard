@@ -444,6 +444,7 @@ func (b *Box) enrich(ctx context.Context, all []Session) []Session {
 		s.AgentState = "running"
 		if b.Turns != nil {
 			st := b.Turns.Track(*s)
+			b.resyncLedger(*s, st) // ledgerresync.go
 			if st.State != "" && st.State != "exited" {
 				s.AgentState, s.StateSince = st.State, st.Since
 			}
