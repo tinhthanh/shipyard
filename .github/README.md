@@ -14,6 +14,7 @@ syncing never conflicts there; GitHub shows this file instead).
 Releases are at [tinhthanh/shipyard](https://github.com/tinhthanh/shipyard/releases).
 What the fork adds is in [FORK.md](../FORK.md) and the
 [fork changelog](../docs/changelog-fork.mdx).
+What Vetgo keeps and sends is in its [privacy policy](../PRIVACY.md).
 
 **The desktop app on Windows** (an alpha), in PowerShell:
 
