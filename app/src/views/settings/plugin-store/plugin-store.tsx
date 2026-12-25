@@ -245,7 +245,7 @@ export function PluginStore() {
                     listed={listed.find((l) => l.id === p.id)}
                     status={loaded.find((l) => l.id === p.id && !l.builtin)}
                     onOpen={() => setOpen({ kind: "installed", id: p.id })}
-                    onChanged={() => void refresh()}
+                    onChanged={() => void reload()}
                   />
                 ))}
               </div>
