@@ -21,7 +21,8 @@ the fork adds files of its own, and upstream's files only call into them.
 - **Releases:** `.github/workflows/fork-release.yml`, on `vX.Y.Z-fork.N`
   tags: the CLI and daemons, the Windows app and its update feed, then a
   pull request to winget's community repository for `tinhthanh.Vetgo`
-  (secret `WINGET_TOKEN`), and the Homebrew formulas `vetgo` and `berthd` in
+  (secret `WINGET_TOKEN`; skipped until winget lists the package), and the
+  Homebrew formulas `vetgo` and `berthd` in
   github.com/tinhthanh/homebrew-tap (scripts/homebrew-formulas.py; secret
   `HOMEBREW_TAP_KEY`, the private half of the tap's write deploy key), the
   Mac app (`Vetgo-macos-universal.zip`, signed with the Apple Development

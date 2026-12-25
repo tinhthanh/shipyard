@@ -285,7 +285,8 @@ jobs:
 
   winget:
     # After publish: winget's validation downloads the installer from the
-    # release. Without WINGET_TOKEN it says so and does nothing; a failure
+    # release. Without WINGET_TOKEN, or while winget doesn't list the
+    # package yet, it says so and does nothing; a failure
     # here leaves the release as it is, and the pull request can be opened
     # by hand (wingetcreate update, as below).
     needs: [publish]
@@ -295,10 +296,17 @@ jobs:
         shell: pwsh
         env:
           WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
           REPO: ${{ github.repository }}
         run: |
           if (-not $env:WINGET_TOKEN) { Write-Output "::notice::WINGET_TOKEN is not set: no winget pull request"; exit 0 }
+          # wingetcreate update needs a version winget already lists. Until
+          # the pull request that adds the package is merged there is none,
+          # and that is no failure of this release. Any other answer is.
+          $listed = Invoke-WebRequest "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/t/tinhthanh/Vetgo" -Headers @{ Authorization = "Bearer $env:GH_TOKEN" } -SkipHttpErrorCheck -MaximumRetryCount 3 -RetryIntervalSec 5
+          if ($listed.StatusCode -eq 404) { Write-Output "::notice::winget doesn't list tinhthanh.Vetgo yet: no pull request to update it"; exit 0 }
+          if ($listed.StatusCode -ne 200) { throw "asking whether winget lists tinhthanh.Vetgo: GitHub answered $($listed.StatusCode)" }
           # wingetcreate, pinned and checked against its release's sha256.
           $exe = "$env:RUNNER_TEMP\wingetcreate.exe"
           curl.exe -fsSL -o $exe "https://github.com/microsoft/winget-create/releases/download/v1.12.13.0/wingetcreate.exe"
