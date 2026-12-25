@@ -2,10 +2,10 @@
 # Installs Vetgo's berth command (the CLI and laptop agent) on macOS or Linux
 # (in Git Bash on Windows, it runs install-cli.ps1)
 # from the fork's latest release, in one line (served at
-# https://tinhthanh.github.io/shipyard/install-cli.sh by
+# https://assets.vetgo.vn/shipyard/install-cli.sh by
 # .github/workflows/pages.yml):
 #
-#   curl -fsSL https://tinhthanh.github.io/shipyard/install-cli.sh | sh
+#   curl -fsSL https://assets.vetgo.vn/shipyard/install-cli.sh | sh
 #
 # It needs no root. berth and the daemon builds it puts on boxes go in
 # ~/.local/share/vetgo, and ~/.local/bin/berth links to it. The download is
@@ -55,8 +55,8 @@ Darwin) os=darwin ;;
 MINGW* | MSYS* | CYGWIN*)
 	# Git Bash and the like on Windows: the PowerShell installer does it,
 	# into %LOCALAPPDATA%\vetgo-cli on your Windows PATH.
-	command -v powershell.exe >/dev/null 2>&1 || die "this needs powershell.exe; or run in PowerShell: irm https://tinhthanh.github.io/shipyard/install-cli.ps1 | iex"
-	exec powershell.exe -NoProfile -Command "irm https://tinhthanh.github.io/shipyard/install-cli.ps1 | iex"
+	command -v powershell.exe >/dev/null 2>&1 || die "this needs powershell.exe; or run in PowerShell: irm https://assets.vetgo.vn/shipyard/install-cli.ps1 | iex"
+	exec powershell.exe -NoProfile -Command "irm https://assets.vetgo.vn/shipyard/install-cli.ps1 | iex"
 	;;
 *) die "berth runs on Linux, macOS and Windows, not $(uname -s)" ;;
 esac

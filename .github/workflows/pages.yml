@@ -1,8 +1,10 @@
-# The fork's one-line installers, at https://tinhthanh.github.io/shipyard/:
+# The fork's one-line installers, at https://assets.vetgo.vn/shipyard/:
 #   install.ps1      the Windows app        irm …/install.ps1 | iex
 #   install-cli.sh   berth on macOS, Linux  curl -fsSL …/install-cli.sh | sh
 #   install-cli.ps1  berth on Windows       irm …/install-cli.ps1 | iex
 #   install.sh       berthd on a box        curl -fsSL …/install.sh | sh
+# That is GitHub Pages under its own domain. Give out this address, not
+# tinhthanh.github.io/shipyard: GitHub redirects that one to plain http://.
 # Each fetches the latest release when it runs, so a release needs no deploy;
 # this runs when the scripts change.
 name: pages
@@ -49,7 +51,7 @@ jobs:
         env:
           REPO: ${{ github.repository }}
         run: |
-          base="https://${GITHUB_REPOSITORY_OWNER}.github.io/${REPO#*/}"
+          base="https://assets.vetgo.vn/shipyard"
           mkdir _site
           cp scripts/install.ps1 scripts/install-cli.sh scripts/install-cli.ps1 _site/
           # install.sh as the release has it (fork-release.yml), with this

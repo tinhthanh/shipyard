@@ -1,9 +1,9 @@
 # Installs Vetgo's berth command (the CLI and laptop agent) on Windows from
 # the fork's latest release, in one line (served at
-# https://tinhthanh.github.io/shipyard/install-cli.ps1 by
+# https://assets.vetgo.vn/shipyard/install-cli.ps1 by
 # .github/workflows/pages.yml):
 #
-#   irm https://tinhthanh.github.io/shipyard/install-cli.ps1 | iex
+#   irm https://assets.vetgo.vn/shipyard/install-cli.ps1 | iex
 #
 # It needs no administrator. berth.exe, berthw.exe (the same build without a
 # console, which the agent starts from at sign-in) and the daemons berth puts

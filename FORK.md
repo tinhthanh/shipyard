@@ -42,7 +42,7 @@ the fork adds files of its own, and upstream's files only call into them.
 - **One-line installers:** `scripts/install.ps1` (the Windows app),
   `scripts/install-cli.sh` (berth on macOS and Linux) and
   `scripts/install-cli.ps1` (berth on Windows), with `site/install.sh`
-  rewritten for this repository, served at https://tinhthanh.github.io/shipyard/ by
+  rewritten for this repository, served at https://assets.vetgo.vn/shipyard/ by
   `.github/workflows/pages.yml` (GitHub Pages).
 - **An account per task:** `internal/box/taskaccounts.go` (the request's
   `accounts`, checked against the box's account folders, set on the session

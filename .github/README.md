@@ -19,7 +19,7 @@ What Vetgo keeps and sends is in its [privacy policy](../PRIVACY.md).
 **The desktop app on Windows** (an alpha), in PowerShell:
 
 ```powershell
-irm https://tinhthanh.github.io/shipyard/install.ps1 | iex
+irm https://assets.vetgo.vn/shipyard/install.ps1 | iex
 ```
 
 It downloads the latest release's installer, checks its sha256, installs it
@@ -56,7 +56,7 @@ itself yet: `brew upgrade --cask vetgo-app`. Or download
 root; into `~/.local/share/vetgo`, linked from `~/.local/bin/berth`):
 
 ```sh
-curl -fsSL https://tinhthanh.github.io/shipyard/install-cli.sh | sh
+curl -fsSL https://assets.vetgo.vn/shipyard/install-cli.sh | sh
 ```
 
 with Homebrew:
@@ -77,7 +77,7 @@ into `%LOCALAPPDATA%\vetgo-cli`, added to your PATH; in Git Bash the
 `install-cli.sh` line above runs it):
 
 ```powershell
-irm https://tinhthanh.github.io/shipyard/install-cli.ps1 | iex
+irm https://assets.vetgo.vn/shipyard/install-cli.ps1 | iex
 ```
 
 with Scoop (which needs git to add a bucket: `scoop install git`, once):
@@ -97,7 +97,7 @@ Start the laptop agent, and have it start when you log in, with
 **`berthd`, on each box**, as the user your agents will run as:
 
 ```sh
-curl -fsSL https://tinhthanh.github.io/shipyard/install.sh | sh
+curl -fsSL https://assets.vetgo.vn/shipyard/install.sh | sh
 ```
 
 or `brew install tinhthanh/tap/berthd` and then `berthd install`. Both print
@@ -107,13 +107,13 @@ instead.
 
 | Channel | Gets you | Command |
 | --- | --- | --- |
-| One line (PowerShell) | Windows app | `irm https://tinhthanh.github.io/shipyard/install.ps1 \| iex` |
+| One line (PowerShell) | Windows app | `irm https://assets.vetgo.vn/shipyard/install.ps1 \| iex` |
 | Release download | Windows app | `Vetgo-windows-x64-setup.exe` |
 | winget | Windows app | `winget install tinhthanh.Vetgo` |
 | Homebrew | Mac app | `brew install --cask tinhthanh/tap/vetgo-app` |
 | Homebrew | `berth` / `berthd` | `brew install tinhthanh/tap/vetgo` / `…/berthd` |
-| One line | `berth` | `curl -fsSL https://tinhthanh.github.io/shipyard/install-cli.sh \| sh` |
-| One line (PowerShell) | `berth` on Windows | `irm https://tinhthanh.github.io/shipyard/install-cli.ps1 \| iex` |
+| One line | `berth` | `curl -fsSL https://assets.vetgo.vn/shipyard/install-cli.sh \| sh` |
+| One line (PowerShell) | `berth` on Windows | `irm https://assets.vetgo.vn/shipyard/install-cli.ps1 \| iex` |
 | Scoop | `berth` on Windows | `scoop install vetgo/vetgo` (after `scoop bucket add vetgo https://github.com/tinhthanh/scoop-bucket`) |
 | npm | `berth` (macOS, Linux, Windows) | `npm install -g vetgo-cli` |
-| install.sh | `berthd` on a box | `curl -fsSL https://tinhthanh.github.io/shipyard/install.sh \| sh` |
+| install.sh | `berthd` on a box | `curl -fsSL https://assets.vetgo.vn/shipyard/install.sh \| sh` |
