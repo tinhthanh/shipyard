@@ -1,8 +1,8 @@
 # Installs the Vetgo app on Windows from the fork's latest release, in one
-# line (served at https://tinhthanh.github.io/shipyard/install.ps1 by
+# line (served at https://assets.vetgo.vn/shipyard/install.ps1 by
 # .github/workflows/pages.yml):
 #
-#   irm https://tinhthanh.github.io/shipyard/install.ps1 | iex
+#   irm https://assets.vetgo.vn/shipyard/install.ps1 | iex
 #
 # It downloads the installer, checks it against the sha256 GitHub records for
 # the release's file, installs it for this user (no administrator) and opens
