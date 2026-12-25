@@ -217,3 +217,30 @@ test("an install that fails its checksum says why and installs nothing", async (
   // The card is as it was, ready to try again.
   await expect(install).toBeEnabled();
 });
+
+// Leadline has changed since it was allowed (?helper=held), so it waits for
+// review and none of it is loaded.
+test("allowing a changed plugin from its line's Review starts it without a reload", async ({ app }) => {
+  mockOnly();
+  await app.open({ params: { helper: "held" } });
+  // Shipyard asks by itself once; put off, the line in Settings still can.
+  const consent = app.page.getByRole("dialog", { name: "Leadline has changed" });
+  await consent.getByRole("button", { name: "Not now" }).click();
+  await expect(consent).toHaveCount(0);
+
+  const section = await app.openSettings("plugins");
+  const leadline = installed(section, "leadline");
+  await leadline.getByRole("button", { name: "Review", exact: true }).click();
+  await consent.getByRole("button", { name: "Allow and turn on" }).click();
+  await expect(consent).toHaveCount(0);
+  await expect(leadline.getByRole("button", { name: "Review", exact: true })).toHaveCount(0);
+
+  // It is running: its command is in the palette, beside the palette's own
+  // "New task from …" for whatever is typed.
+  await app.page.keyboard.press("ControlOrMeta+k");
+  const palette = app.page.getByRole("dialog", { name: "Search and commands" });
+  await palette.getByRole("combobox").fill("Show Leadline");
+  await expect(palette.getByRole("option", { name: /^Show Leadline/ })).toBeVisible();
+  await app.page.keyboard.press("Escape");
+  await expect(leadline.getByText("On", { exact: true })).toBeVisible();
+});
