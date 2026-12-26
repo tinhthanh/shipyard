@@ -30,7 +30,7 @@ test("a plugin's own app is announced, opened with the plugin, quit and opened a
 
   // Its plugin's own command, while the row is closed.
   await closeSheet(page);
-  await page.keyboard.press("ControlOrMeta+k");
+  await page.keyboard.press("Meta+k");
   await page.keyboard.type("Open Acme Pet");
   await page.getByRole("option", { name: /Open Acme Pet/ }).first().click();
   await openPlugin(page, section, "acme-pet");
