@@ -46,6 +46,7 @@ export const CATALOG: CatalogEntry[] = [
   { on: "box.disconnected", label: "Box disconnected", where: "laptop", fields: [] },
   { on: "box.link", label: "Box link slow or steady again", where: "laptop", fields: ["slow", "reason"] },
   { on: "forward.failed", label: "Forward failed", where: "laptop", fields: ["id", "local", "remote"] },
+  { on: "plugin.app.message", label: "A plugin's app said something", where: "laptop", fields: ["plugin", "message", "data"] },
   { on: "laptop.started", label: "Shipyard started", where: "laptop", fields: [] },
   { on: "before:worktree.create", label: "Before a worktree is made", where: "box", gate: true, fields: ["location", "name", "branch", "base"] },
   { on: "before:worktree.remove", label: "Before a worktree is removed", where: "box", gate: true, fields: ["location", "name", "path"] },

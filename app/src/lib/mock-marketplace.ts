@@ -34,6 +34,7 @@ export interface MockPlugin {
   allowed: string | undefined;
   changed?: boolean;
   source?: "marketplace";
+  app?: { name?: string };
 }
 
 type Delay = <T>(v: T) => Promise<T>;

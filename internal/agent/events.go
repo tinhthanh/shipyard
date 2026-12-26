@@ -14,6 +14,9 @@ const (
 	EventForwardStarted = "forward.started"
 	EventForwardFailed  = "forward.failed"
 	EventForwardRemoved = "forward.removed"
+	// A plugin's app opened, closed or failed, and what one said (pluginapps.go).
+	EventPluginAppChanged = "plugin.app.changed"
+	EventPluginAppMessage = "plugin.app.message"
 )
 
 type Event = events.Event

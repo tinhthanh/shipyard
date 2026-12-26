@@ -237,7 +237,7 @@ test("allowing a changed plugin from its line's Review starts it without a reloa
 
   // It is running: its command is in the palette, beside the palette's own
   // "New task from …" for whatever is typed.
-  await app.page.keyboard.press("ControlOrMeta+k");
+  await app.page.keyboard.press("Meta+k");
   const palette = app.page.getByRole("dialog", { name: "Search and commands" });
   await palette.getByRole("combobox").fill("Show Leadline");
   await expect(palette.getByRole("option", { name: /^Show Leadline/ })).toBeVisible();

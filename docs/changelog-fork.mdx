@@ -14,6 +14,14 @@ than in the changelog, which stays as upstream writes it.
 
 ## Unreleased
 
+- **A plugin can bring an app of its own, and Shipyard keeps it open.** A
+  plugin like a desktop pet had to be opened by hand after each restart. Now
+  its manifest names the app: it opens when you log in, opens again if it
+  crashes, and closes when you turn the plugin off or remove it. Settings →
+  Plugins shows whether it is open, with a switch for opening it with
+  Shipyard, and the app hears the events it asked for. On macOS so far; see
+  [Give a plugin an app](/guides/plugins#give-a-plugin-an-app).
+
 - **Reviewing a plugin that changed starts it right away.** After
   **Review** on its line in Settings → Plugins and **Allow and turn on**,
   the plugin stayed marked as failed and its commands and panels were

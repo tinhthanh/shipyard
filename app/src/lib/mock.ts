@@ -17,6 +17,7 @@ import { reviewCall, reviewExec } from "@/lib/mock-review";
 import { editorsCall } from "@/lib/mock-editors";
 import { imageGenCall } from "@/lib/mock-imagegen";
 import { linearCall } from "@/lib/mock-linear";
+import { petFile, petPlugins, pluginAppCall } from "@/lib/mock-plugin-app";
 import { helperBoxCall, helperLaptopCall, pluginHelpersCall, removeHelpers } from "@/lib/mock-helper";
 import { mockShell } from "@/lib/mock-shell";
 import { mockServiceAttach, wireMockServices } from "@/lib/mock-services";
@@ -1064,6 +1065,7 @@ const mockNetworks = fresh ? [] : [{ name: "personal", state: "Running", tailnet
 const mockPlugins: MockPlugin[] = [
   { id: "hello-ports", name: "Hello ports", version: "0.1.0", main: "dist/index.js", description: "Every dev server on every box, one click from your browser.", entry: "/__dev-plugins/hello-ports/dist/index.js", enabled: false, defaultEnabled: false, allowed: undefined },
   ...seededPlugins,
+  ...petPlugins,
 ].filter(() => !__BERTH_DEMO__);
 
 
@@ -1404,7 +1406,7 @@ function mockAgent(): Client {
     // Leadline is read from the listing's own files first (mock-marketplace.ts).
     plugins: () => marketplaceReady(mockPlugins, fresh).then(() => delay(mockPlugins)),
     async pluginFile(p, file) {
-      const listed = marketplaceFile(p.id, file);
+      const listed = marketplaceFile(p.id, file) ?? petFile(p.id, file);
       if (listed) return listed;
       const res = await fetch(`/__dev-plugins/${encodeURIComponent(p.id)}/${file}`);
       if (!res.ok) throw new Error(`${p.id}: ${res.status} (run pnpm build in plugins/${p.id})`);
@@ -1482,6 +1484,8 @@ function mockAgent(): Client {
       if (linear) return linear as Promise<T>;
       const helper = helperLaptopCall(method, path, (box) => status.boxes.find((b) => b.name === box)?.state === "online", delay);
       if (helper) return helper as Promise<T>;
+      const pet = pluginAppCall(method, path, body, mockPlugins, emit);
+      if (pet) return pet as Promise<T>;
       const gen = imageGenCall(method, path, delay);
       if (gen) return gen as Promise<T>;
       return Promise.reject(new Error(`mock: no fixture for ${method} ${path}`));

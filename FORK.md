@@ -92,6 +92,16 @@ the fork adds files of its own, and upstream's files only call into them.
   manifest's or listing's `icon`, handed to the app as a data: URL); seams
   in `settings-view.tsx`, `plugins-section.tsx` (PluginRow and BuiltinRow
   exported), `ui.go`, `plugintools.go` and `marketplace.go`.
+- **Plugins' own apps:** `internal/agent/pluginapps.go` (a manifest's `app`:
+  opened with the agent, again after a crash, closed with its plugin; its
+  JSON lines both ways; `GET`/`PUT /v1/plugins/{id}/app`) with
+  `pluginapps_darwin.go` (opening it through open(1), over named pipes),
+  `app/src/lib/plugin-app.ts` (`berth.app`, the consent dialog's line),
+  `app/src/views/settings/plugin-app-row.tsx` and
+  `app/src/lib/mock-plugin-app.ts`; seams in `agent.go`, `events.go`,
+  `manage.go`, `ui.go`, `boxplugins.go`, `context.ts`, `consent.ts`,
+  `plugin-consent-dialog.tsx`, `plugins-section.tsx`, `mock.ts`,
+  `catalog.ts` and the SDK's `index.ts` and `types.ts`.
 - **Docs:** `docs/windows/`, `docs/changelog-fork.mdx`, and `.github/README.md`
   (the fork's front page on GitHub, with how to install; `README.md` stays
   upstream's).
