@@ -24,6 +24,7 @@ State, in `<state>/client/`:
 | `box-routes.json` | The [routes to each box](/concepts/laptop-agent#routes-to-a-box) besides its paired address (an SSH host, other addresses), and the ones turned off |
 | `ssh/` | The SSH routes' shared connections (ControlMaster sockets) |
 | `queue.json` | The [offline prompt queue](/guides/offline-queue) |
+| `plugin-apps.json` | The plugins whose [own app](/guides/plugins#give-a-plugin-an-app) doesn't open with Shipyard |
 | `helpers.json` | The plugins that are on with a [helper](/guides/plugins#a-helper-does-not-outlive-its-plugin), and the helpers still to be removed from a box that was offline when its plugin was turned off or removed. Gone when there is nothing to keep |
 | `agent.sock`, `agent.lock`, `agent.log` | The laptop agent's socket, lock and log |
 | `ui-token` | The token for [the app's API](/reference/app-api) (mode 0600) |

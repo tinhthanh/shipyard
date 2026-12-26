@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogPanel, DialogPopup, DialogTitle } from "@/components/ui/dialog";
 import { laptopApi } from "@/lib/api";
 import { plainError } from "@/lib/errors";
+import { appPower } from "@/lib/plugin-app";
 import { heldNote, type PluginHelpers } from "@/lib/plugin-helpers";
 import { useStore } from "@/lib/store";
 import { answerConsent, helperPower, PLUGIN_POWERS, type PluginFiles, readPluginFiles, usePluginConsent } from "@/plugins/consent";
@@ -88,6 +89,7 @@ export function PluginConsentDialog() {
                 <li key={p}>{p}</li>
               ))}
               {files?.helper && <li data-testid="consent-helper">{helperPower(files.helper)}</li>}
+              {files?.app && <li data-testid="consent-app">{appPower(files.app)}</li>}
             </ul>
           </div>
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-meta">

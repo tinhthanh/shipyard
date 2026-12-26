@@ -588,6 +588,7 @@ func (a *Agent) uiPlugins(w http.ResponseWriter, r *http.Request) {
 	// The app is looking at its plugins: a good moment to notice one that
 	// changed on disk, and what that means for its helper.
 	a.wakeHelperTidy()
+	a.wakePluginApps()
 	writeJSON(w, http.StatusOK, a.plugins())
 }
 

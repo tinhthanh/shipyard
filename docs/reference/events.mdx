@@ -179,6 +179,8 @@ runs, so `flow` and `scope` name one flow.
 | `team.accepted` | `org`, `team`, `box`, `commit`: a team setup was sent to a box |
 | `team.suggestions` | `orgs`: the orgs of your projects that publish a team setup you haven't accepted changed ([how Shipyard notices](/guides/team-setup#how-shipyard-notices-your-teams-setup)) |
 | `team.update` | `org`, `name`, `from`, `to`, `changes`, `sudo`: a newer commit of a team setup this laptop accepted, to review; once per commit |
+| `plugin.app.changed` | `plugin`: its [own app](/guides/plugins#give-a-plugin-an-app) opened, closed or failed |
+| `plugin.app.message` | `plugin`, `message` (its type) and `data`: what a plugin's app said |
 | `app.changed` | `key`: an app settings document changed |
 | `hooks.changed` | |
 

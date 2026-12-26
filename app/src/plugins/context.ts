@@ -7,6 +7,7 @@ import { makeHelperApi } from "@/lib/helper";
 import { makeLinearApi } from "@/lib/linear";
 import { notify } from "@/lib/notify";
 import * as orchestrate from "@/lib/orchestrate";
+import { makePluginAppApi } from "@/lib/plugin-app";
 import { makePromptsApi } from "@/lib/prompts-api";
 import { openUrl } from "@/lib/open-url";
 import { useStore } from "@/lib/store";
@@ -101,6 +102,7 @@ export function makeContext(id: string, client: Client): BerthPluginContext {
     prompts: makePromptsApi(),
     linear: makeLinearApi(client),
     helper: makeHelperApi(client, id),
+    app: makePluginAppApi(client, id),
     orchestrate: {
       send: orchestrate.send,
       wait: orchestrate.wait,

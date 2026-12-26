@@ -1,6 +1,7 @@
 import { create } from "zustand";
 
 import type { Client, PluginInfo } from "@/lib/api";
+import { appOf } from "@/lib/plugin-app";
 import { hashPluginFiles, helperOf, mainOf, type PluginHelper } from "@/plugins/consent-core";
 
 export { helperPower, mayLoad, PLUGIN_POWERS, type PluginHelper } from "@/plugins/consent-core";
@@ -20,6 +21,8 @@ export interface PluginFiles {
   tools: { kind: "MCP" | "Skill"; name: string; file: string; sha256: string }[];
   // The program it carries for boxes ("box.helper"), if it has one.
   helper?: PluginHelper;
+  // Its own app on this computer ("app"), by name (lib/plugin-app.ts).
+  app?: string;
 }
 
 const MANIFEST = "berth-plugin.json";
@@ -37,7 +40,7 @@ export async function readPluginFiles(client: Client, p: PluginInfo): Promise<Pl
   } catch {
     // mainOf already parsed it; a manifest it could read has no other shape to fail on.
   }
-  return { manifest, mainPath, main, hash: await hashPluginFiles(manifest, main), hooks, tools, helper: helperOf(manifest) };
+  return { manifest, mainPath, main, hash: await hashPluginFiles(manifest, main), hooks, tools, helper: helperOf(manifest), app: appOf(manifest) };
 }
 
 // pluginTools lists a manifest's "mcp" or "skills" map, read from the same

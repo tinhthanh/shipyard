@@ -582,6 +582,8 @@ export interface PluginInfo {
   setup?: { label?: string };
   // Switches for its tools, set in Settings → Plugins.
   settings?: { label?: string };
+  // Its own app on this computer (BerthPluginContext.app).
+  app?: { name?: string };
   // Ships inside the app (plugins/ in the repository) rather than
   // ~/.berth/plugins; a user plugin with the same id replaces it.
   builtin?: boolean;

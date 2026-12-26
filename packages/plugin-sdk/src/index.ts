@@ -517,6 +517,45 @@ export interface BerthHelper {
   attachEnv<A = Record<string, unknown>>(box: string, where: { location: string; worktree: string; env?: Record<string, string> }): Promise<HelperEnvLook<A>>;
 }
 
+// A plugin's own app: a desktop program that runs beside Shipyard on this
+// computer (berth-plugin.json's "app" names it). Shipyard opens it when it
+// starts, again if it crashes, and closes it when the plugin is turned off,
+// changes or is removed. One the person quits stays closed until Shipyard
+// next starts, or open(). The two talk in JSON lines on the app's stdin and
+// stdout: see the plugins guide.
+export type PluginAppState =
+  // The plugin has no app, or none for this computer.
+  | "none"
+  | "unsupported"
+  | "off"
+  | "starting"
+  | "running"
+  // It did not open, or kept stopping; error says how. open() tries again.
+  | "failed";
+
+export interface PluginAppStatus {
+  plugin: string;
+  name?: string;
+  state: PluginAppState;
+  // It opens with Shipyard: the person's switch, in Settings → Plugins.
+  auto: boolean;
+  error?: string;
+}
+
+// What the app says ({"type": …, "data": …}) is the event plugin.app.message,
+// with plugin, message (its type) and data; plugin.app.changed says one
+// opened, closed or failed. An older Shipyard has no app: check berth.app.
+export interface BerthApp {
+  status(): Promise<PluginAppStatus>;
+  // Open or quit it now. They resolve with the state it reached, and reject
+  // with code "app_none", "app_unsupported" or "plugin_off" (status 409).
+  open(): Promise<PluginAppStatus>;
+  quit(): Promise<PluginAppStatus>;
+  // Sends the app {"type": "plugin.message", "data": data}, at most 64 KB. It
+  // rejects with code "app_off" when the app isn't running.
+  send(data: unknown): Promise<void>;
+}
+
 // What a box found in a worktree's .env files for a helper (attachEnv).
 export interface HelperEnvLook<A = Record<string, unknown>> {
   plugin: string;
@@ -556,6 +595,8 @@ export interface BerthPluginContext {
   // plugin's own id; one without "box.helper" in its manifest has none to
   // install.
   readonly helper: BerthHelper;
+  // This plugin's own app on this computer (see BerthApp).
+  readonly app: BerthApp;
   addSidebarItem(item: SidebarItem): Dispose;
   addScreen(screen: Screen): Dispose;
   addWorktreePanel(panel: WorktreePanel): Dispose;

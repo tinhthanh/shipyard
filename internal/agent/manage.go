@@ -353,6 +353,7 @@ func (a *Agent) manageRoutes(mux *http.ServeMux) {
 			}
 			if err == nil {
 				a.noteHelperGrant(id)
+				a.wakePluginApps()
 			}
 		case "disable":
 			// A helper does not outlive its plugin: turning the plugin off

@@ -29,6 +29,7 @@ that gives `activate` its types.
 | `prompts` | [`BerthPrompts`](#prompts): the saved prompt library |
 | `linear` | [`BerthLinear`](#linear): the person's Linear issues, once they added a key |
 | `helper` | [`BerthHelper`](#helper): the plugin's own program on a box, for a plugin whose manifest carries one |
+| `app` | [`BerthApp`](#app): the plugin's own app on this computer, for a plugin whose manifest carries one |
 | `storage` | `get<T>(key, fallback)`, `set(key, value)`: small JSON values kept on this computer, apart from other plugins' |
 
 ### Adding things
@@ -303,6 +304,22 @@ about again.
 helper writes there once it is listening. A request goes through the box
 as JSON, one answer for one request, so a helper's event stream can't be
 followed this way: read again on a timer while your view is on screen.
+
+## app
+
+A plugin can carry a [desktop app of its own](/guides/plugins#give-a-plugin-an-app),
+which Shipyard opens and closes with the plugin. `berth.app` is always the
+calling plugin's own.
+
+| Call | What it does |
+| --- | --- |
+| `status()` | `PluginAppStatus`: `{ plugin, name?, state, auto, error? }`. `state` is `none` (the plugin has no app), `unsupported` (none for this computer), `off`, `starting`, `running` or `failed` (`error` says how). `auto` is whether it opens with Shipyard |
+| `open()`, `quit()` | Opens or quits it now, and resolves with the `PluginAppStatus` it reached. They reject with code `app_none`, `app_unsupported` or `plugin_off` |
+| `send(data)` | Sends the app `{"type":"plugin.message","data":data}`, at most 64 KB. Rejects with code `app_off` when it isn't running |
+
+What the app says arrives as events: `plugin.app.message`, with `plugin`,
+`message` and `data`. `plugin.app.changed` says a plugin's app opened, closed
+or failed. A Shipyard from before this has no `berth.app`: check for it first.
 
 ## React hooks
 

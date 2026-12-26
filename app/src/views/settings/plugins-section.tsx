@@ -22,6 +22,7 @@ import { Code, SettingsGroup, SettingsPage } from "@/views/settings/rows";
 import { ErrorText } from "@/components/error-note";
 import { Tip } from "@/components/tip";
 import { APP_NAME } from "@/lib/platform";
+import { PluginAppRow } from "@/views/settings/plugin-app-row";
 import { AgentTools, InstallFromURL, PluginBoxesRows, PluginSettingsRows, PluginSetupRow } from "@/views/settings/plugin-tools";
 
 export function PluginsSection() {
@@ -310,7 +311,7 @@ export function PluginRow({ plugin: p, status, onChanged }: { plugin: PluginInfo
   return (
     // A plugin with agent tools grows rows under it (setup, settings, boxes):
     // its controls stay by its name rather than float down the middle.
-    <div className={cn("flex gap-4 py-4", enabled && (p.mcp?.length || p.skills?.length) ? "items-start" : "items-center")} data-testid="plugin-row" data-plugin={p.id}>
+    <div className={cn("flex gap-4 py-4", enabled && (p.mcp?.length || p.skills?.length || p.app) ? "items-start" : "items-center")} data-testid="plugin-row" data-plugin={p.id}>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2 text-row">
           <StatusDot state={state} />
@@ -320,6 +321,7 @@ export function PluginRow({ plugin: p, status, onChanged }: { plugin: PluginInfo
         {p.description && <div className="mt-0.5 text-desc text-muted-foreground">{p.description}</div>}
         <Contributions plugin={p.id} />
         <AgentTools plugin={p} />
+        {enabled && p.app && <PluginAppRow plugin={p} />}
         {enabled && p.setup && <PluginSetupRow key={settingsChanges} plugin={p} />}
         {enabled && p.settings && <PluginSettingsRows plugin={p} onChanged={() => setSettingsChanges((n) => n + 1)} />}
         {enabled && <PluginBoxesRows plugin={p} />}

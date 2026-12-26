@@ -73,6 +73,8 @@ type Config struct {
 	// --json`), to tell a box reached directly from one relayed; defaults to
 	// the tailscale CLI. It is asked at most every couple of minutes.
 	TailscaleStatus func(ctx context.Context) (*ipnstate.Status, error)
+	// LaunchPluginApp opens plugins' apps (default launchPluginApp).
+	LaunchPluginApp PluginAppLauncher
 	// UIAddr is where the desktop app's API listens; "off" turns it off.
 	// Defaults to 127.0.0.1:1378.
 	UIAddr string
@@ -242,6 +244,8 @@ type Agent struct {
 	local    localBox
 	// boxPlugins notes the boxes plugins were put on (boxplugins.go).
 	boxPlugins boxPluginLedger
+	// pluginApps are plugins' own apps on this computer (pluginapps.go).
+	pluginApps pluginApps
 	// imageGenBusy lets one chat background generate at a time.
 	imageGenBusy sync.Mutex
 	// outdated remembers which boxes run an older berthd (outdated.go).
@@ -383,6 +387,7 @@ func Run(ctx context.Context, cfg Config) error {
 	go a.keepHelpersTidy(ctx)
 	// Plugins off here come off the boxes too (boxplugins.go).
 	go a.keepBoxPluginsTidy(ctx)
+	go a.keepPluginApps(ctx)
 	a.hooks = &hooks.Runner{Path: filepath.Join(cfg.UserDir, "hooks.json"), PluginsDir: filepath.Join(cfg.UserDir, "plugins"), Log: cfg.Log}
 	go a.hooks.Run(ctx, &a.bus)
 

@@ -551,6 +551,7 @@ func (a *Agent) notePluginSeenOnBox(id, name string) {
 // wakeBoxPluginTidy has the tidy loop look now: a plugin was turned off or
 // uninstalled.
 func (a *Agent) wakeBoxPluginTidy() {
+	a.wakePluginApps() // its app closes with it
 	select {
 	case a.boxPluginLedger().wake <- struct{}{}:
 	default:

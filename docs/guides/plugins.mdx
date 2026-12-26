@@ -152,6 +152,7 @@ The folder's name is the plugin's id. The manifest's fields:
 | `setup` | A one-time step its tools need on this computer: `{"server", "args", "status", "ready", "problem", "label"}`. See [Setup](/guides/plugin-tools#setup) |
 | `author`, `homepage`, `marketplace` | For a plugin in [the listing](#publish-it-to-the-listing): who it is from, a web page about it, and `true` to list it |
 | `box.helper` | A [program the plugin runs on a box](#give-a-plugin-a-helper), with the checksum of its build for each platform |
+| `app` | A [desktop app of the plugin's own](#give-a-plugin-an-app) that Shipyard keeps open on this computer |
 
 A plugin folder in `~/.berth/plugins` on a box gives that box its hooks
 too, once it is allowed there (see below).
@@ -299,6 +300,76 @@ exactly that code. An update is new code, so it is asked about again; when
 an update changes only files other than the manifest and `main`, which the
 permission's hash doesn't cover, Shipyard forgets the permission rather than
 carry it over.
+
+## Give a plugin an app
+
+A plugin's code runs in Shipyard's window, and stops with it. A pet on your
+desktop or a menu bar item has to be a program of its own. A plugin can
+bring one, and Shipyard keeps it: the agent on your computer opens it, even
+while the window is closed, and closes it with the plugin. This is for macOS
+so far.
+
+```json title="berth-plugin.json"
+{
+  "name": "Acme Pet",
+  "version": "1.0.0",
+  "main": "main.js",
+  "app": {
+    "name": "Acme Pet",
+    "macos": { "path": "Acme Pet.app", "sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef" },
+    "events": ["agent.waiting", "agent.finished", "worktree.*"]
+  }
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `name` | What people see it called: in the consent dialog and in Settings → Plugins |
+| `macos.path` | The `.app`, inside the plugin's folder |
+| `macos.sha256` | The SHA-256 of the app's main executable, in hex: `shasum -a 256 "Acme Pet.app/Contents/MacOS/Acme Pet"`, after signing |
+| `events` | The [events](/reference/events) it hears, named as a hook's `on` names them |
+
+The bundle has to be signed, ad hoc at least (`codesign --sign -`). Its
+executable's signature covers the rest of the bundle, so the one checksum in
+the manifest you allowed pins the whole app: Shipyard checks both each time
+and opens nothing else.
+
+### When it opens and closes
+
+| When | The app |
+| --- | --- |
+| Shipyard's agent starts (when you log in), or you allow the plugin | opens, unless **Open … with Shipyard** is off in Settings → Plugins |
+| It crashes | opens again; after three failures in a row it stays closed, and Settings → Plugins says so |
+| You quit it | stays closed until the agent next starts, or something opens it |
+| The plugin is turned off, changes, or is removed | closes. A changed plugin's app opens again once you allow it |
+| The agent stops | closes, and opens with the next one |
+
+The plugin's code can open and close it too, with
+[`berth.app`](/reference/plugin-sdk#app).
+
+### What it has to do
+
+Shipyard opens the app as the Dock would, so macOS asks for permissions in
+the app's own name. Its environment has `BERTH_PLUGIN_APP`, the plugin's id,
+and the two talk in JSON objects, one a line and at most 64 KB:
+
+- **Read stdin.** Each event it asked for arrives as `berth events --json`
+  prints it, `{"type":"agent.waiting","box":"devl","data":{…}}`, and what the
+  plugin's code sends as `{"type":"plugin.message","data":…}`.
+- **Quit when stdin ends.** Shipyard ends one that is still there 5 seconds
+  later.
+- **Say `{"type":"quit"}` on stdout when the person quits it**, before it
+  ends. Without that, Shipyard takes it for a crash and opens it again.
+- **Say anything else the same way:** `{"type":"petted","data":{"times":2}}`
+  becomes the event `plugin.app.message`, for the plugin's code
+  (`berth.on("plugin.app.message", …)`) and for hooks. At most 20 a second;
+  lines that aren't such objects are ignored.
+- **Give way to Shipyard's.** If the person had opened the app by themselves,
+  Shipyard still opens its own copy. One with `BERTH_PLUGIN_APP` should
+  close the other.
+
+An app isn't confined: it runs on your computer as you, and allowing the
+plugin allows it.
 
 ## Give a plugin a helper
 

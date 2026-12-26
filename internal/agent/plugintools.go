@@ -16,6 +16,7 @@ import (
 // adds them; POST /v1/plugins/{id}/setup, which starts the setup, is one of
 // its actions there.
 func (a *Agent) pluginToolRoutes(mux *http.ServeMux) {
+	a.pluginAppRoutes(mux) // pluginapps.go
 	mux.HandleFunc("GET /v1/plugins/{id}/setup", func(w http.ResponseWriter, r *http.Request) {
 		id := r.PathValue("id")
 		if strings.ContainsAny(id, `/\`) || strings.HasPrefix(id, ".") {
@@ -112,6 +113,9 @@ type pluginTools struct {
 	// IconURL is the plugin's icon as a data: URL, from its manifest's
 	// "icon" (pluginicon.go).
 	IconURL string `json:"icon_url,omitempty"`
+	// App is its own app on this computer (GET and PUT
+	// /v1/plugins/{id}/app), if it has one.
+	App *PluginAppInfo `json:"app,omitempty"`
 }
 
 // pluginToolsManifest is how a plugin's manifest lists them.
@@ -121,10 +125,16 @@ type pluginToolsManifest struct {
 	Setup    *PluginSetupInfo           `json:"setup"`
 	Settings *PluginSetupInfo           `json:"settings"`
 	Icon     string                     `json:"icon"`
+	App      *PluginAppInfo             `json:"app"`
 }
 
 func (m pluginToolsManifest) tools() pluginTools {
-	return pluginTools{MCP: sortedKeys(m.MCP), Skills: sortedKeys(m.Skills), Setup: m.Setup, Settings: m.Settings}
+	return pluginTools{MCP: sortedKeys(m.MCP), Skills: sortedKeys(m.Skills), Setup: m.Setup, Settings: m.Settings, App: m.App}
+}
+
+// PluginAppInfo is what the app needs to name a plugin's app.
+type PluginAppInfo struct {
+	Name string `json:"name,omitempty"`
 }
 
 // PluginSetupInfo is what the app needs to offer a plugin's setup.
