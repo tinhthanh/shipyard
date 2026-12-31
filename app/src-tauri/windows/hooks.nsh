@@ -24,6 +24,13 @@
   !insertmacro BERTH_MOVE_ASIDE "berth-agent.exe"
 !macroend
 
+; Tauri's installer registers only the uninstaller that asks. Without a quiet
+; one, `winget uninstall --silent` started that, said it was done, and left the
+; app installed behind a window nobody was there to answer.
+!macro NSIS_HOOK_POSTINSTALL
+  WriteRegStr SHCTX "${UNINSTKEY}" "QuietUninstallString" "$\"$INSTDIR\uninstall.exe$\" /S"
+!macroend
+
 !macro NSIS_HOOK_POSTUNINSTALL
   Delete "$INSTDIR\berth-cli.exe.old"
   Delete "$INSTDIR\berth-cli.exe.old2"

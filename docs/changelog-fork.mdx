@@ -14,6 +14,11 @@ than in the changelog, which stays as upstream writes it.
 
 ## Unreleased
 
+- **`winget uninstall --silent` removes the Windows app.** winget said it had
+  uninstalled Vetgo while the uninstaller was still waiting for an answer,
+  and the app stayed. It now goes without asking. This works from the next
+  version you install or update to.
+
 - **A plugin can bring an app of its own, and Shipyard keeps it open.** A
   plugin like a desktop pet had to be opened by hand after each restart. Now
   its manifest names the app: it opens when you log in, opens again if it
